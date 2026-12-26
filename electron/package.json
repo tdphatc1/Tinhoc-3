@@ -1,0 +1,9 @@
+{
+  "name": "tin-hoc-3-kntt",
+  "productName": "TinHoc3KNTT",
+  "version": "1.0.0",
+  "description": "Ung dung hoc Tin hoc 3 - Ket noi tri thuc voi cuoc song",
+  "main": "main.cjs",
+  "author": "Tin hoc 3 KNTT",
+  "private": true
+}

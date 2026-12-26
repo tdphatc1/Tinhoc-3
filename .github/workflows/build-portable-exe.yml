@@ -1,0 +1,51 @@
+name: Build Windows Portable EXE
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-portable:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install web dependencies
+        run: npm install
+
+      - name: Build web app for portable bundle
+        run: npx vite build --base=./
+
+      - name: Stage dist into electron folder
+        shell: pwsh
+        run: |
+          if (Test-Path "electron/dist") { Remove-Item -Recurse -Force "electron/dist" }
+          Copy-Item -Recurse -Force "dist" "electron/dist"
+          if (Test-Path "electron/dist/src") { Remove-Item -Recurse -Force "electron/dist/src" }
+          if (Test-Path "electron/dist/assets/aistudio") { Remove-Item -Recurse -Force "electron/dist/assets/aistudio" }
+
+      - name: Install Electron packager (isolated)
+        working-directory: electron
+        run: npm install --no-save electron electron-builder
+
+      - name: Build Windows Portable .exe
+        working-directory: electron
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --config electron-builder.yml --win portable --x64
+
+      - name: Upload Portable EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TinHoc3-KNTT-Portable-Windows
+          path: release/*.exe
+          if-no-files-found: error
+          retention-days: 30

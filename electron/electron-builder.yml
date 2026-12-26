@@ -1,0 +1,22 @@
+appId: vn.kntt.tinhoc3.portable
+productName: TinHoc3KNTT
+copyright: Tin hoc 3 - Ket noi tri thuc voi cuoc song
+directories:
+  output: ../release
+files:
+  - main.cjs
+  - package.json
+  - icon.png
+  - dist/**/*
+  - '!dist/src/**/*'
+  - '!dist/assets/aistudio/**/*'
+asar: true
+compression: normal
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+  icon: icon.png
+portable:
+  artifactName: TinHoc3_KNTT_Portable_${version}.exe
